@@ -1,0 +1,129 @@
+
+import { createContext, useEffect, useState } from "react";
+import { Platform } from "react-native";
+import * as SecureStore from "expo-secure-store";
+
+export const AuthContext = createContext(null);
+
+const USERS_KEY = "skilllink_users";
+const SESSION_KEY = "skilllink_session";
+
+const isWeb = Platform.OS === "web";
+
+// Read saved data
+async function readData(key) {
+  const raw = isWeb
+    ? localStorage.getItem(key)
+    : await SecureStore.getItemAsync(key);
+
+  return raw ? JSON.parse(raw) : null;
+}
+
+// Save data
+async function writeData(key, data) {
+  const raw = JSON.stringify(data);
+
+  if (isWeb) {
+    localStorage.setItem(key, raw);
+  } else {
+    await SecureStore.setItemAsync(key, raw);
+  }
+}
+
+// Remove saved session
+async function removeSession() {
+  if (isWeb) {
+    localStorage.removeItem(SESSION_KEY);
+  } else {
+    await SecureStore.deleteItemAsync(SESSION_KEY);
+  }
+}
+
+export function AuthProvider({ children }) {
+
+  const [user, setUser] = useState(null);
+  const [checking, setChecking] = useState(true);
+
+  // Check existing session when app opens
+  useEffect(() => {
+    readData(SESSION_KEY)
+      .then(setUser)
+      .catch(() => setUser(null))
+      .finally(() => setChecking(false));
+  }, []);
+
+  // Register a new account
+  async function register(userData) {
+
+    const users = await readData(USERS_KEY) || [];
+
+    const exists = users.find(
+      item => item.email.toLowerCase() ===
+        userData.email.toLowerCase()
+    );
+
+    if (exists) {
+      throw new Error("Email is already registered");
+    }
+
+    const newUser = {
+      id: Date.now().toString(),
+      name: userData.name,
+      email: userData.email.toLowerCase(),
+      phone: userData.phone,
+      password: userData.password,
+      role: userData.role,
+      serviceCategory: userData.serviceCategory || ""
+    };
+
+    users.push(newUser);
+
+    await writeData(USERS_KEY, users);
+
+    return true;
+  }
+
+  // Sign in existing user
+  async function signIn(email, password, role) {
+
+    const users = await readData(USERS_KEY) || [];
+
+    const foundUser = users.find(
+      item =>
+        item.email === email.toLowerCase() &&
+        item.password === password &&
+        item.role === role
+    );
+
+    if (!foundUser) {
+      throw new Error("Invalid email, password or account type");
+    }
+
+    const sessionUser = { ...foundUser };
+    delete sessionUser.password;
+
+    await writeData(SESSION_KEY, sessionUser);
+
+    setUser(sessionUser);
+  }
+
+  // Logout
+  async function signOut() {
+    await removeSession();
+    setUser(null);
+  }
+
+  return (
+    <AuthContext.Provider
+      value={{
+        user,
+        checking,
+        register,
+        signIn,
+        signOut
+      }}
+    >
+      {children}
+    </AuthContext.Provider>
+  );
+}

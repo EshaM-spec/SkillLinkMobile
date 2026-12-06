@@ -56,6 +56,7 @@ export function AuthProvider({ children }) {
   async function register(userData) {
 
     const users = await readData(USERS_KEY) || [];
+  console.log("Users before registration:", users.length);
 
     const exists = users.find(
       item => item.email.toLowerCase() ===
@@ -78,8 +79,10 @@ export function AuthProvider({ children }) {
 
     users.push(newUser);
 
-    await writeData(USERS_KEY, users);
+ await writeData(USERS_KEY, users);
 
+const savedUsers = await readData(USERS_KEY);
+console.log("Users after registration:", savedUsers?.length);
     return true;
   }
 

@@ -7,9 +7,10 @@ import {
   Pressable,
   StyleSheet
 } from "react-native";
+import { useRouter } from "expo-router";
 
 export default function RequestsScreen() {
-
+const router = useRouter();
   const [requests] = useState([
     {
       id: "1",
@@ -46,10 +47,19 @@ export default function RequestsScreen() {
     }
   ]);
 
-  function generateOffer(id) {
-    console.log("Generate offer for request:", id);
-  }
-
+function generateOffer(item) {
+  router.push({
+    pathname: "/GenerateOffer",
+    params: {
+      requestId: item.id,
+      serviceName: item.serviceName,
+      description: item.description,
+      address: item.address,
+      preferredDate: item.requestedDate,
+      preferredTime: item.preferredTime
+    }
+  });
+}
   function renderRequest({ item }) {
     return (
       <View style={styles.card}>
@@ -113,7 +123,7 @@ export default function RequestsScreen() {
         {item.status === "Pending" && (
           <Pressable
             style={styles.offerButton}
-            onPress={() => generateOffer(item.id)}
+            onPress={() => generateOffer(item)}
           >
             <Text style={styles.offerButtonText}>
               Generate Offer

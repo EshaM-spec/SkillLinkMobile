@@ -9,9 +9,12 @@ import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
 import { WebBadge } from '@/components/web-badge';
 import { BottomTabInset, MaxContentWidth, Spacing } from '@/constants/theme';
+import { useLocalSearchParams, router } from "expo-router";
 
 export default function cleaningServiceScreen()
 {
+  const router = useRouter();
+
 const cleaningServices = [
   { id: "1", name: "Bed & Mattress Cleaning" },
   { id: "2", name: "Carpet Cleaning Service" },
@@ -22,6 +25,16 @@ const cleaningServices = [
   { id: "7", name: "Plastic Water Tank Cleaning" },
   { id: "8", name: "Sofa Cleaning Service" },
 ];
+function openRequestForm(item) {
+  router.push({
+    pathname: "/request-form",
+    params: {
+      serviceId: item.id,
+      serviceName: item.name
+    }
+  });
+}
+
     return(
 <View style={{  backgroundColor: "#F7F5EF",  flexDirection: "column", justifyContent:"flex-start", alignItems: "center",flex:1}}>
             <Text style={myDesign.textStyle}>CLEANING SERVICES</Text>
@@ -47,7 +60,7 @@ const cleaningServices = [
   borderRadius: 8,
   justifyContent: "center",
   alignItems: "center"
-}} onPress={()=>console.log("Request Generated")}>
+}} onPress={()=>openRequestForm(item)}>
   <Text style={{
     color: "#F7F5EF",
     fontSize: 16,

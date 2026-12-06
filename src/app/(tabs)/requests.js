@@ -1,6 +1,7 @@
 import { Platform, StyleSheet, Text, View,Pressable,FlatList } from 'react-native';
 import { BottomTabInset, MaxContentWidth, Spacing } from '@/constants/theme';
 import {useRouter} from "expo-router";
+
 export default function requestScreen()
 
 {
@@ -159,4 +160,12 @@ const styles = StyleSheet.create({
     fontSize: 16, fontWeight: 'bold', 
   },
 
+    heading: {
+        fontSize: 23,
+        fontWeight: "bold",
+        color: "#183B32",
+        marginBottom: 5,
+        marginStart: 20,
+        marginTop: 20,
+    },
 });

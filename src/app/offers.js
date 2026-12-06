@@ -5,7 +5,7 @@ export default function offerScreen() {
     const [offers, setOffers] = useState([
         {
             id: "1",
-            workerName: "Imran",
+            workerName: "Ali",
             price: 2000,
             proposedTime: "10:35:00",
             estimatedDuration: 200,

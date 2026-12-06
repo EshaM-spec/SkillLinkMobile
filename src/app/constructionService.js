@@ -12,6 +12,8 @@ import { BottomTabInset, MaxContentWidth, Spacing } from '@/constants/theme';
 
 export default function constructionServiceScreen()
 {
+    const router = useRouter();
+
 const constructionServices = [
   { id: "1", name: "Painter" },
   { id: "2", name: "Hire a Professional" },
@@ -19,6 +21,16 @@ const constructionServices = [
   { id: "4", name: "Tile Fixer" },
 ];  
 
+
+function openRequestForm(item) {
+  router.push({
+    pathname: "/request-form",
+    params: {
+      serviceId: item.id,
+      serviceName: item.name
+    }
+  });
+}
     return(
 <View style={{  backgroundColor: "#F7F5EF", flex:1, flexDirection: "column", justifyContent:"flex-start", alignItems: "center",}}>
             <Text style={myDesign.textStyle}>CONSTRUCTION SERVICES</Text>
@@ -44,7 +56,7 @@ const constructionServices = [
   borderRadius: 8,
   justifyContent: "center",
   alignItems: "center"
-}} onPress={()=>console.log("Request Generated")}>
+}} onPress={() => openRequestForm(item)}>
   <Text style={{
     color: "#F7F5EF",
     fontSize: 16,

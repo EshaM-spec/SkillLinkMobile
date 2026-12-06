@@ -5,7 +5,7 @@ export default function WorkerTabLayout() {
   return (
     <Tabs
   screenOptions={{
-    headerShown: true,
+    headerShown: false,
     headerStyle: { backgroundColor: "#183B32" },
     headerTintColor: "#F7F5EF",
     headerTitleStyle: { fontWeight: "bold" },
@@ -54,6 +54,7 @@ export default function WorkerTabLayout() {
           ),
         }}
       />
+  
     </Tabs>
   );
 }

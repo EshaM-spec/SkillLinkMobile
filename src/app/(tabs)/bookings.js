@@ -9,7 +9,7 @@ export default function bookingScreen() {
             serviceName: "Electrician",
             description: "My fan is not working properly",
             address: "Defence Phase 5",
-            workerName: "Imran",
+            workerName: "Ali",
             requestedOn: "01 Dec 2026",
             status: "Confirmed"
         },
@@ -98,12 +98,15 @@ const styles = StyleSheet.create({
         fontSize: 23,
         fontWeight: "bold",
         color: "#183B32",
-        marginBottom: 5
+        marginBottom: 5,
+        marginStart: 20,
+        marginTop: 20,
     },
     subtitle: {
         fontSize: 16,
         color: "#183B32",
-        marginBottom: 20
+        marginBottom: 20,
+        marginStart: 20,
     },
     safeArea: {
         flex: 1,

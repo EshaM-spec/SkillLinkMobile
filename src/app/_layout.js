@@ -83,14 +83,32 @@ function RootStack() {
             headerShown: true
           }}
         />
-
+        
+        <Stack.Screen
+          name="request-form"
+          options={{
+            title: "Request Form",
+            headerShown: true
+          }}
+        />
       </Stack.Protected>
 
       {/* Worker screens */}
       <Stack.Protected
         guard={!!user && user.role === "Worker"}
       >
-        <Stack.Screen name="worker-tabs" />
+        <Stack.Screen name="worker-tabs"    
+        options={{
+            title: "SkillLink",
+            headerShown: true
+          }} />
+         <Stack.Screen
+          name="GenerateOffer"
+          options={{
+            title: "Generate Offer",
+            headerShown: true
+          }}
+        />
       </Stack.Protected>
 
     </Stack>

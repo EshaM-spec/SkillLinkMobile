@@ -6,7 +6,10 @@ import {
   TextInput,
   Pressable,
   StyleSheet,
-  Alert
+  Alert,
+  KeyboardAvoidingView,
+  ScrollView,
+  Platform
 } from "react-native";
 import { useLocalSearchParams, router } from "expo-router";
 import { AuthContext } from "../../context/authContext";
@@ -60,80 +63,97 @@ export default function RegisterScreen() {
   }
 
   return (
-    <View style={styles.container}>
-      <Text style={styles.title}>Create Account</Text>
+    <KeyboardAvoidingView
+      style={styles.container}
+      behavior={Platform.OS === "ios" ? "padding" : "height"}
+      keyboardVerticalOffset={Platform.OS === "ios" ? 90 : 0}
+    >
+      <ScrollView
+        contentContainerStyle={styles.scrollContent}
+        keyboardShouldPersistTaps="handled"
+        showsVerticalScrollIndicator={false}
+      >
+        <Text style={styles.title}>Create Account</Text>
 
-      <Text style={styles.subtitle}>
-        Register as {role}
-      </Text>
-<TextInput
-  style={styles.input}
-  placeholder="Full Name"
-  placeholderTextColor="#8A9F91"
-  value={name}
-  onChangeText={setName}
-/>
+        <Text style={styles.subtitle}>
+          Register as {role}
+        </Text>
 
-      <TextInput
-        style={styles.input}
-        placeholder="Email"
-        placeholderTextColor="#8A9F91"
-        value={email}
-        onChangeText={setEmail}
-        keyboardType="email-address"
-        autoCapitalize="none"
-      />
-
-      <TextInput
-        style={styles.input}
-        placeholder="Phone Number"
-        placeholderTextColor="#8A9F91"
-        value={phone}
-        onChangeText={setPhone}
-        keyboardType="phone-pad"
-      />
-
-      <TextInput
-        style={styles.input}
-        placeholder="Password"
-        placeholderTextColor="#8A9F91"
-        value={password}
-        onChangeText={setPassword}
-        secureTextEntry
-      />
-
-      <TextInput
-        style={styles.input}
-        placeholder="Confirm Password"
-        placeholderTextColor="#8A9F91"
-        value={confirmPassword}
-        onChangeText={setConfirmPassword}
-        secureTextEntry
-      />
-
-      {role === "Worker" && (
         <TextInput
           style={styles.input}
-          placeholder="Service Category (e.g. Cleaning)"
+          placeholder="Full Name"
           placeholderTextColor="#8A9F91"
-          value={serviceCategory}
-          onChangeText={setServiceCategory}
+          value={name}
+          onChangeText={setName}
         />
-      )}
 
-      <Pressable style={styles.button} onPress={handleRegister}>
-        <Text style={styles.buttonText}>Register</Text>
-      </Pressable>
-    </View>
+        <TextInput
+          style={styles.input}
+          placeholder="Email"
+          placeholderTextColor="#8A9F91"
+          value={email}
+          onChangeText={setEmail}
+          keyboardType="email-address"
+          autoCapitalize="none"
+        />
+
+        <TextInput
+          style={styles.input}
+          placeholder="Phone Number"
+          placeholderTextColor="#8A9F91"
+          value={phone}
+          onChangeText={setPhone}
+          keyboardType="phone-pad"
+        />
+
+        <TextInput
+          style={styles.input}
+          placeholder="Password"
+          placeholderTextColor="#8A9F91"
+          value={password}
+          onChangeText={setPassword}
+          secureTextEntry
+        />
+
+        <TextInput
+          style={styles.input}
+          placeholder="Confirm Password"
+          placeholderTextColor="#8A9F91"
+          value={confirmPassword}
+          onChangeText={setConfirmPassword}
+          secureTextEntry
+        />
+
+        {role === "Worker" && (
+          <TextInput
+            style={styles.input}
+            placeholder="Service Category (e.g. Cleaning)"
+            placeholderTextColor="#8A9F91"
+            value={serviceCategory}
+            onChangeText={setServiceCategory}
+          />
+        )}
+
+        <Pressable style={styles.button} onPress={handleRegister}>
+          <Text style={styles.buttonText}>Register</Text>
+        </Pressable>
+
+      </ScrollView>
+    </KeyboardAvoidingView>
   );
 }
 
 const styles = StyleSheet.create({
   container: {
     flex: 1,
+    backgroundColor: "#F7F5EF"
+  },
+
+  scrollContent: {
+    flexGrow: 1,
     justifyContent: "center",
     padding: 25,
-    backgroundColor: "#F7F5EF"
+    paddingBottom: 50
   },
 
   title: {

@@ -155,7 +155,7 @@ export default function BookingsScreen() {
             </Text>
 
             <FlatList
-                data={requests}
+                data={bookings}
                 keyExtractor={(item) => item.id}
                 renderItem={renderRequest}
                 contentContainerStyle={styles.list}

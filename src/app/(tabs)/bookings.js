@@ -34,6 +34,15 @@ export default function bookingScreen() {
     ];
     return (
         <View style={styles.container}>
+             
+                         <Text style={styles.heading}>
+                             My Bookings
+                         </Text>
+             
+                         <Text style={styles.subtitle}>
+                             Manage your confirmed bookings.
+             
+                         </Text>   
             <FlatList
                 data={bookings}
                 keyExtractor={(item) => item.id}
@@ -84,6 +93,17 @@ const styles = StyleSheet.create({
 
         flexDirection: 'column',
         backgroundColor: '#F7F5EF',
+    },
+    heading: {
+        fontSize: 23,
+        fontWeight: "bold",
+        color: "#183B32",
+        marginBottom: 5
+    },
+    subtitle: {
+        fontSize: 16,
+        color: "#183B32",
+        marginBottom: 20
     },
     safeArea: {
         flex: 1,

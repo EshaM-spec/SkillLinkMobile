@@ -36,6 +36,9 @@ export default function requestScreen()
 ];
     return(
         <View style={styles.container}>
+            <Text style={styles.heading}>
+                My Service Requests
+            </Text>
             <FlatList
             data={requests}
             keyExtractor={(item)=>item.id}
@@ -101,7 +104,13 @@ const styles = StyleSheet.create({
   },
   title: {
     textAlign: 'center',
+  }, heading: {
+    fontSize: 23,
+    fontWeight: "bold",
+    color: "#183B32",
+    marginBottom: 5
   },
+
   code: {
     textTransform: 'uppercase',
   },

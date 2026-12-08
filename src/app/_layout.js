@@ -35,7 +35,18 @@ function RootStack() {
         headerShown: false
       }}
     >
-
+      {/* Admin screens */}
+<Stack.Protected
+  guard={!!user && user.role === "Admin"}
+>
+  <Stack.Screen
+    name="(admin-tabs)"
+    options={{
+      title: "Admin Dashboard",
+      headerShown: true
+    }}
+  />
+</Stack.Protected>
       {/* Authentication screens */}
       <Stack.Protected guard={!user}>
         <Stack.Screen name="(auth)" />

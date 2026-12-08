@@ -7,7 +7,8 @@ export const AuthContext = createContext(null);
 
 const USERS_KEY = "skilllink_users";
 const SESSION_KEY = "skilllink_session";
-
+const ADMIN_EMAIL = "admin@skilllink.com";
+const ADMIN_PASSWORD = "admin123";
 const isWeb = Platform.OS === "web";
 
 // Read saved data
@@ -54,6 +55,9 @@ export function AuthProvider({ children }) {
 
   // Register a new account
   async function register(userData) {
+    if (userData.role === "Admin") {
+  throw new Error("Admin registration is not allowed");
+}
 
     const users = await readData(USERS_KEY) || [];
   console.log("Users before registration:", users.length);
@@ -87,28 +91,48 @@ console.log("Users after registration:", savedUsers?.length);
   }
 
   // Sign in existing user
-  async function signIn(email, password, role) {
+async function signIn(email, password, role) {
 
-    const users = await readData(USERS_KEY) || [];
+  // Check fixed Admin credentials
+  if (
+    role === "Admin" &&
+    email.trim().toLowerCase() === ADMIN_EMAIL &&
+    password === ADMIN_PASSWORD
+  ) {
+    const adminUser = {
+      id: "admin",
+      name: "SkillLink Admin",
+      email: ADMIN_EMAIL,
+      role: "Admin"
+    };
 
-    const foundUser = users.find(
-      item =>
-        item.email === email.toLowerCase() &&
-        item.password === password &&
-        item.role === role
-    );
+    await writeData(SESSION_KEY, adminUser);
+    setUser(adminUser);
 
-    if (!foundUser) {
-      throw new Error("Invalid email, password or account type");
-    }
-
-    const sessionUser = { ...foundUser };
-    delete sessionUser.password;
-
-    await writeData(SESSION_KEY, sessionUser);
-
-    setUser(sessionUser);
+    return;
   }
+
+  // Check Customer and Worker accounts
+  const users = await readData(USERS_KEY) || [];
+
+  const foundUser = users.find(
+    item =>
+      item.email === email.trim().toLowerCase() &&
+      item.password === password &&
+      item.role === role
+  );
+
+  if (!foundUser) {
+    throw new Error("Invalid email, password or account type");
+  }
+
+  const sessionUser = { ...foundUser };
+  delete sessionUser.password;
+
+  await writeData(SESSION_KEY, sessionUser);
+
+  setUser(sessionUser);
+}
 
   // Logout
   async function signOut() {

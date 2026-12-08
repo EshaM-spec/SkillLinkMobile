@@ -90,50 +90,55 @@ console.log("Users after registration:", savedUsers?.length);
     return true;
   }
 
-  // Sign in existing user
 async function signIn(email, password, role) {
+    try {
+        const normalizedEmail = email.trim().toLowerCase();
+        const normalizedRole = Array.isArray(role) ? role[0] : role;
 
-  // Check fixed Admin credentials
-  if (
-    role === "Admin" &&
-    email.trim().toLowerCase() === ADMIN_EMAIL &&
-    password === ADMIN_PASSWORD
-  ) {
-    const adminUser = {
-      id: "admin",
-      name: "SkillLink Admin",
-      email: ADMIN_EMAIL,
-      role: "Admin"
-    };
+        // Admin login
+        if (
+            normalizedRole === "Admin" &&
+            normalizedEmail === ADMIN_EMAIL.toLowerCase() &&
+            password === ADMIN_PASSWORD
+        ) {
+            const adminUser = {
+                id: "admin",
+                name: "SkillLink Admin",
+                email: ADMIN_EMAIL,
+                role: "Admin"
+            };
 
-    await writeData(SESSION_KEY, adminUser);
-    setUser(adminUser);
+            await writeData(SESSION_KEY, adminUser);
+            setUser(adminUser);
+            return;
+        }
 
-    return;
-  }
+        // Customer and Worker login
+        const users = await readData(USERS_KEY) || [];
 
-  // Check Customer and Worker accounts
-  const users = await readData(USERS_KEY) || [];
 
-  const foundUser = users.find(
-    item =>
-      item.email === email.trim().toLowerCase() &&
-      item.password === password &&
-      item.role === role
-  );
+        const foundUser = users.find(
+            item =>
+                item.email.toLowerCase() === normalizedEmail &&
+                item.password === password &&
+                item.role === normalizedRole
+        );
 
-  if (!foundUser) {
-    throw new Error("Invalid email, password or account type");
-  }
+        if (!foundUser) {
+            throw new Error("Invalid email, password or account type");
+        }
 
-  const sessionUser = { ...foundUser };
-  delete sessionUser.password;
+        const sessionUser = { ...foundUser };
+        delete sessionUser.password;
 
-  await writeData(SESSION_KEY, sessionUser);
+        await writeData(SESSION_KEY, sessionUser);
+        setUser(sessionUser);
 
-  setUser(sessionUser);
+    } catch (error) {
+        console.log("Sign in error:", error.message);
+        throw error;
+    }
 }
-
   // Logout
   async function signOut() {
     await removeSession();

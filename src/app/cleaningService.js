@@ -42,37 +42,58 @@ function openRequestForm(item) {
              style={{ width: "100%" }}
             data={cleaningServices}
             keyExtractor={(item)=>item.id}
-            renderItem={({item})=>{
-                return(
-            <View style={{backgroundColor:"#DFE8EA",height:75,width:"95%",margin:10,borderRadius:12}}>
-                <View style={{
-  flexDirection: "row",
-  flex: 1,
-  justifyContent: "space-between",
-  alignItems: "center"
-}}>         
-       <Text style={[myDesign.textStyle,{paddingTop:20}]}>{item.name}</Text>
-<Pressable style={{
-  backgroundColor: "#183B32",
-  paddingHorizontal: 15,
-  height: 50,
-  width: 110,
-  borderRadius: 8,
-  justifyContent: "center",
-  alignItems: "center"
-}} onPress={()=>openRequestForm(item)}>
-  <Text style={{
-    color: "#F7F5EF",
-    fontSize: 16,
-    fontWeight: "bold"
-  }}>
-    Request
-  </Text>
-</Pressable>
-             </View>
-            </View>
-                );
+           renderItem={({ item }) => {
+    return (
+        <View style={{
+            backgroundColor: "#DFE8EA",
+            minHeight: 75,
+            width: "95%",
+            margin: 10,
+            borderRadius: 12,
+            paddingHorizontal: 12,
+            paddingVertical: 10
+        }}>
+            <View style={{
+                flexDirection: "row",
+                flex: 1,
+                justifyContent: "space-between",
+                alignItems: "center"
             }}>
+                <Text
+                    style={[myDesign.textStyle, {
+                        flex: 1,
+                        padding: 5,
+                        marginRight: 8
+                    }]}
+                    numberOfLines={2}
+                >
+                    {item.name}
+                </Text>
+
+                <Pressable
+                    style={{
+                        backgroundColor: "#183B32",
+                        height: 45,
+                        width: 100,
+                        borderRadius: 8,
+                        justifyContent: "center",
+                        alignItems: "center",
+                        flexShrink: 0
+                    }}
+                    onPress={() => openRequestForm(item)}
+                >
+                    <Text style={{
+                        color: "#F7F5EF",
+                        fontSize: 16,
+                        fontWeight: "bold"
+                    }}>
+                        Request
+                    </Text>
+                </Pressable>
+            </View>
+        </View>
+    );
+}}>
 
 
             </FlatList>

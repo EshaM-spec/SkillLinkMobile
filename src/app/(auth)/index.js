@@ -36,6 +36,14 @@ export default function WelcomeScreen() {
             >
                 <Text style={styles.buttonText}>Worker</Text>
             </Pressable>
+            <Pressable
+                style={styles.button}
+                onPress={() =>
+                    router.push("/(auth)/admin-login")
+                }
+            >
+                <Text style={styles.buttonText}>Admin</Text>
+            </Pressable>
         </View>
     );
 }

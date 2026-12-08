@@ -48,14 +48,7 @@ export default function TabLayout() {
           ),
         }}
       />
-      <Tabs.Screen
-  name="GenerateOffer"
-  options={{
-    href: null,
-    title: "Generate Offer",
-    headerShown: true
-  }}
-/>
+    
     </Tabs>
   );
 }
